@@ -79,8 +79,8 @@ E:\DevTools\Dart_JDK\flutter\bin\flutter.bat build apk --debug --no-pub
   `build/app/outputs/flutter-apk/app-debug.apk`，174,727,489 字节，
   SHA-256 `2A1F2E1851372BB0A1F0FB8E8E0083FC2405441B42488F0559066DEBD1AF8BF4`。
   日志、APK 校验信息和 manifest badging 在
-  [docs/development/evidence/phase5](../docs/development/evidence/phase5)，
-  完整说明见 [PHASE5_VERIFICATION.md](../docs/development/PHASE5_VERIFICATION.md)。
+  [docs/development/evidence/phase5](https://github.com/yulutianchangjun/SmartHomeHub-docs/tree/main/development/evidence/phase5)，
+  完整说明见 [PHASE5_VERIFICATION.md](https://github.com/yulutianchangjun/SmartHomeHub-docs/blob/main/development/PHASE5_VERIFICATION.md)。
 
 ## 已知边界与构建注意
 
@@ -94,6 +94,6 @@ E:\DevTools\Dart_JDK\flutter\bin\flutter.bat build apk --debug --no-pub
 - `desktop_code` 不在本阶段范围；`docs/protocol` 与后端接口是本客户端的契约，
   本轮未修改任何后端或协议文件。
 
-参考：[文档索引](../docs/README.md)、
-[REST API](../docs/api/REST_API.md)、
-[WebSocket 协议](../docs/api/WEBSOCKET_PROTOCOL.md)。
+参考：[文档索引](https://github.com/yulutianchangjun/SmartHomeHub-docs/blob/main/README.md)、
+[REST API](https://github.com/yulutianchangjun/SmartHomeHub-docs/blob/main/api/REST_API.md)、
+[WebSocket 协议](https://github.com/yulutianchangjun/SmartHomeHub-docs/blob/main/api/WEBSOCKET_PROTOCOL.md)。
