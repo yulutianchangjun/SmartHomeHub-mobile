@@ -96,7 +96,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     ),
                     const SizedBox(height: 26),
                     Text(
-                      '栖境 · 智能环境',
+                      'SmartHomeHub · 智能家居',
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             fontWeight: FontWeight.w900,

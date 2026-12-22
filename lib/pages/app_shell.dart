@@ -58,7 +58,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              '栖境 · ${_titles[_index]}',
+              'SmartHomeHub · ${_titles[_index]}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleMedium?.copyWith(
@@ -227,7 +227,21 @@ class DeviceSwitcher extends ConsumerWidget {
                       : theme.colorScheme.outline,
                 ),
                 const SizedBox(width: 9),
-                Text(device.name),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(device.name),
+                      Text(
+                        'SN ${device.sn.isEmpty ? '—' : device.sn}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

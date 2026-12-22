@@ -8,17 +8,17 @@ import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: SmartEnvHubApp()));
+  runApp(const ProviderScope(child: SmartHomeHubApp()));
 }
 
-class SmartEnvHubApp extends ConsumerWidget {
-  const SmartEnvHubApp({super.key});
+class SmartHomeHubApp extends ConsumerWidget {
+  const SmartHomeHubApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
     return MaterialApp(
-      title: '栖境 · 智能环境',
+      title: 'SmartHomeHub · 智能家居',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
@@ -61,7 +61,7 @@ class _BootSplash extends StatelessWidget {
             ),
             const SizedBox(height: 22),
             Text(
-              '正在唤醒栖境…',
+              '正在唤醒 SmartHomeHub…',
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),

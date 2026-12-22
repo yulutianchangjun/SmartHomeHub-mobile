@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_env_hub_mobile/core/network/server_url.dart';
-import 'package:smart_env_hub_mobile/core/websocket/ws_event.dart';
-import 'package:smart_env_hub_mobile/state/realtime_controller.dart';
+import 'package:smart_home_hub_mobile/core/network/server_url.dart';
+import 'package:smart_home_hub_mobile/core/websocket/ws_event.dart';
+import 'package:smart_home_hub_mobile/state/realtime_controller.dart';
 
 Map<String, dynamic> _eventJson({
   String type = 'telemetry.reading',

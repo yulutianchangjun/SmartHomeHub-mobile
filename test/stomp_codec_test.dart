@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_env_hub_mobile/core/websocket/stomp_codec.dart';
+import 'package:smart_home_hub_mobile/core/websocket/stomp_codec.dart';
 
 void main() {
   group('StompCodec', () {

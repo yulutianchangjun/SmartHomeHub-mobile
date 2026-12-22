@@ -33,8 +33,22 @@ class SmartApi {
     return asList(data).map((e) => DeviceSummary.fromJson(asMap(e))).toList();
   }
 
-  Future<DeviceView> getDevice(String deviceId) async =>
-      DeviceView.fromJson(asMap(await _client.get('/devices/$deviceId')));
+  /// Claims a device using the SN printed on its label. The server is the
+  /// authority; binding is idempotent and returns the bound device id.
+  Future<DeviceBinding> bindDevice(String sn) async {
+    final data = await _client.post('/devices/bind', body: {'sn': sn});
+    return DeviceBinding.fromJson(asMap(data));
+  }
+
+  /// Removes the current user's binding. Administrators keep read access to
+  /// every device; regular users lose access immediately.
+  Future<void> unbindDevice(String deviceId) async {
+    await _client.delete('/devices/${Uri.encodeComponent(deviceId)}/binding');
+  }
+
+  Future<DeviceView> getDevice(String deviceId) async => DeviceView.fromJson(
+    asMap(await _client.get('/devices/${Uri.encodeComponent(deviceId)}')),
+  );
 
   Future<List<TelemetryLatest>> getLatestTelemetry(String deviceId) async {
     final data = await _client.get('/devices/$deviceId/telemetry/latest');

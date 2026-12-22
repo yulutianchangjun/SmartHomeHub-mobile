@@ -2,7 +2,7 @@
     <!-- REST + WebSocket(STOMP) access to the thesis backend. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="栖境"
+        android:label="SmartHomeHub"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">

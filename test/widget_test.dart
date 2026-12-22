@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_env_hub_mobile/core/network/server_url.dart';
-import 'package:smart_env_hub_mobile/core/storage/session_store.dart';
-import 'package:smart_env_hub_mobile/data/models.dart';
-import 'package:smart_env_hub_mobile/main.dart';
-import 'package:smart_env_hub_mobile/pages/login_page.dart';
-import 'package:smart_env_hub_mobile/state/session_controller.dart';
+import 'package:smart_home_hub_mobile/core/network/server_url.dart';
+import 'package:smart_home_hub_mobile/core/storage/session_store.dart';
+import 'package:smart_home_hub_mobile/data/models.dart';
+import 'package:smart_home_hub_mobile/main.dart';
+import 'package:smart_home_hub_mobile/pages/login_page.dart';
+import 'package:smart_home_hub_mobile/state/session_controller.dart';
 
 Widget _appWith(SessionStore store) => ProviderScope(
   overrides: [sessionStoreProvider.overrideWithValue(store)],
-  child: const SmartEnvHubApp(),
+  child: const SmartHomeHubApp(),
 );
 
 TextField _field(WidgetTester tester, String key) =>
@@ -24,7 +24,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(LoginPage), findsOneWidget);
-    expect(find.text('栖境 · 智能环境'), findsOneWidget);
+    expect(find.text('SmartHomeHub · 智能家居'), findsOneWidget);
     expect(find.byKey(const Key('login-username-field')), findsOneWidget);
     expect(find.byKey(const Key('login-password-field')), findsOneWidget);
     expect(

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/error/app_exception.dart';
+import '../state/device_controller.dart';
 import '../state/session_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'device_binding_dialog.dart';
 import 'operation_log_page.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
@@ -14,8 +17,39 @@ class SettingsPage extends ConsumerStatefulWidget {
 }
 
 class _SettingsPageState extends ConsumerState<SettingsPage> {
+  String? _confirmUnbindId;
+  bool _unbinding = false;
+
   Future<void> _refresh() =>
       ref.read(sessionProvider.notifier).refreshProfile();
+
+  Future<void> _unbindDevice(String deviceId) async {
+    if (_confirmUnbindId != deviceId) {
+      setState(() => _confirmUnbindId = deviceId);
+      return;
+    }
+    if (_unbinding) return;
+    setState(() {
+      _confirmUnbindId = null;
+      _unbinding = true;
+    });
+    try {
+      await ref.read(devicesProvider.notifier).unbindDevice(deviceId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('已解除该设备与当前账户的绑定')));
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(friendlyError(error)),
+          backgroundColor: AppColors.danger,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _unbinding = false);
+    }
+  }
 
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
@@ -46,6 +80,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final user = session.user;
     final theme = Theme.of(context);
     final server = session.serverUrl;
+    final devices = ref.watch(devicesProvider);
     return RefreshIndicator(
       onRefresh: _refresh,
       child: ListView(
@@ -108,6 +143,85 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       ),
                     ],
                   ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const SectionHeader('设备绑定', subtitle: '用 SN 绑定环境节点'),
+          SurfaceCard(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (devices.devices.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      '还没有可用的设备。点击下方按钮，输入设备标签上的 SN 即可完成绑定。',
+                      style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
+                    ),
+                  )
+                else
+                  for (final device in devices.devices)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  device.name,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  'SN ${device.sn.isEmpty ? '—' : device.sn}',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontFamily: 'monospace',
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            onPressed: _unbinding
+                                ? null
+                                : () => _unbindDevice(device.deviceId),
+                            style: TextButton.styleFrom(
+                              foregroundColor:
+                                  _confirmUnbindId == device.deviceId
+                                  ? AppColors.danger
+                                  : theme.colorScheme.primary,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                              ),
+                            ),
+                            child: Text(
+                              _confirmUnbindId == device.deviceId
+                                  ? '再点一次确认'
+                                  : '解绑',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                const SizedBox(height: 8),
+                FilledButton.tonalIcon(
+                  onPressed: () => openDeviceBindingDialog(context),
+                  icon: const Icon(Icons.add_link_rounded),
+                  label: const Text('绑定新设备'),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '解绑只移除当前账户与设备的关联，不会删除遥测或自动化数据。',
+                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
                 ),
               ],
             ),
@@ -219,7 +333,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Column(
               children: [
-                _InfoRow(label: '应用名称', value: '栖境 · Smart Env Hub'),
+                _InfoRow(label: '应用名称', value: 'SmartHomeHub 智能家居'),
                 _InfoRow(label: '版本', value: '1.0.0（Phase 5）'),
                 _InfoRow(label: '数据来源', value: 'ESP32 传感器 · REST + STOMP'),
                 _InfoRow(label: '时区显示', value: '本地时间（Asia/Shanghai）'),

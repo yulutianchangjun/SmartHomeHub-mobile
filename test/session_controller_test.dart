@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_env_hub_mobile/core/network/server_url.dart';
-import 'package:smart_env_hub_mobile/core/storage/session_store.dart';
-import 'package:smart_env_hub_mobile/data/models.dart';
-import 'package:smart_env_hub_mobile/state/session_controller.dart';
+import 'package:smart_home_hub_mobile/core/network/server_url.dart';
+import 'package:smart_home_hub_mobile/core/storage/session_store.dart';
+import 'package:smart_home_hub_mobile/data/models.dart';
+import 'package:smart_home_hub_mobile/state/session_controller.dart';
 
 const _user = AppUser(
   id: 'u-1',

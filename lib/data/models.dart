@@ -121,6 +121,7 @@ class LoginResult {
 class DeviceSummary {
   const DeviceSummary({
     required this.deviceId,
+    this.sn = '',
     required this.name,
     required this.model,
     this.firmwareVersion,
@@ -137,6 +138,7 @@ class DeviceSummary {
   });
 
   final String deviceId;
+  final String sn;
   final String name;
   final String model;
   final String? firmwareVersion;
@@ -153,6 +155,7 @@ class DeviceSummary {
 
   factory DeviceSummary.fromJson(Map<String, dynamic> json) => DeviceSummary(
     deviceId: asString(json['deviceId']),
+    sn: asString(json['sn'], ''),
     name: asString(json['name'], '未命名设备'),
     model: asString(json['model']),
     firmwareVersion: asStringOrNull(json['firmwareVersion']),
@@ -169,6 +172,7 @@ class DeviceSummary {
   );
 
   DeviceSummary copyWith({
+    String? sn,
     String? availability,
     bool? online,
     DateTime? lastSeenAt,
@@ -182,6 +186,7 @@ class DeviceSummary {
     String? firmwareVersion,
   }) => DeviceSummary(
     deviceId: deviceId,
+    sn: sn ?? this.sn,
     name: name,
     model: model,
     firmwareVersion: firmwareVersion ?? this.firmwareVersion,
@@ -196,6 +201,21 @@ class DeviceSummary {
         automationAppliedVersion ?? this.automationAppliedVersion,
     stateReportedAt: stateReportedAt ?? this.stateReportedAt,
     updatedAt: updatedAt ?? this.updatedAt,
+  );
+}
+
+/// A user-to-device binding created by claiming the device's printed SN.
+class DeviceBinding {
+  const DeviceBinding({required this.deviceId, required this.sn, this.boundAt});
+
+  final String deviceId;
+  final String sn;
+  final DateTime? boundAt;
+
+  factory DeviceBinding.fromJson(Map<String, dynamic> json) => DeviceBinding(
+    deviceId: asString(json['deviceId']),
+    sn: asString(json['sn']),
+    boundAt: asDate(json['boundAt']),
   );
 }
 

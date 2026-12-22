@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_env_hub_mobile/core/websocket/ws_event.dart';
-import 'package:smart_env_hub_mobile/data/models.dart';
-import 'package:smart_env_hub_mobile/data/smart_api.dart';
-import 'package:smart_env_hub_mobile/main.dart';
-import 'package:smart_env_hub_mobile/state/realtime_controller.dart';
-import 'package:smart_env_hub_mobile/state/session_controller.dart';
+import 'package:smart_home_hub_mobile/core/websocket/ws_event.dart';
+import 'package:smart_home_hub_mobile/data/models.dart';
+import 'package:smart_home_hub_mobile/data/smart_api.dart';
+import 'package:smart_home_hub_mobile/main.dart';
+import 'package:smart_home_hub_mobile/state/realtime_controller.dart';
+import 'package:smart_home_hub_mobile/state/session_controller.dart';
 
 class _SignedInSession extends SessionController {
   @override
@@ -95,20 +95,20 @@ void main() {
           apiProvider.overrideWithValue(_EmptyApi()),
           realtimeProvider.overrideWith(_ConnectedRealtime.new),
         ],
-        child: const SmartEnvHubApp(),
+        child: const SmartHomeHubApp(),
       ),
     );
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('栖境 · 总览'), findsOneWidget);
+    expect(find.text('SmartHomeHub · 总览'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
 
     const destinations = {
-      '环境': '栖境 · 环境',
-      '控制': '栖境 · 控制',
-      '自动化': '栖境 · 自动化',
-      '设置': '栖境 · 设置',
+      '环境': 'SmartHomeHub · 环境',
+      '控制': 'SmartHomeHub · 控制',
+      '自动化': 'SmartHomeHub · 自动化',
+      '设置': 'SmartHomeHub · 设置',
     };
     for (final entry in destinations.entries) {
       await tester.tap(find.text(entry.key).last);

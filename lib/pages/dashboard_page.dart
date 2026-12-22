@@ -7,6 +7,7 @@ import '../state/device_controller.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 import '../widgets/common.dart';
+import 'device_binding_dialog.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
   const DashboardPage({super.key});
@@ -75,9 +76,9 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       return EmptyState(
         icon: Icons.sensors_off_rounded,
         title: '还没有绑定的设备',
-        message: '在网页端接入 ESP32 网关后，设备会出现在这里。',
-        actionLabel: '重新发现设备',
-        onAction: () => ref.read(devicesProvider.notifier).loadDevices(),
+        message: '输入设备标签上的 SN 完成绑定，绑定后的环境节点会自动出现在这里。',
+        actionLabel: '绑定设备',
+        onAction: () => openDeviceBindingDialog(context),
       );
     }
 
@@ -492,6 +493,14 @@ class _DeviceHealthCard extends StatelessWidget {
             '连接状态',
             availabilityLabel(s.availability),
             availabilityColor(s.availability),
+          ),
+          const Divider(height: 24),
+          _row(
+            theme,
+            Icons.qr_code_2_rounded,
+            '设备 SN',
+            s.sn.isEmpty ? '—' : s.sn,
+            null,
           ),
           const Divider(height: 24),
           _row(

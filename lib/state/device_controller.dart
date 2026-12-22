@@ -232,6 +232,26 @@ class DeviceController extends Notifier<DevicesState> {
     await loadDetail(id, silent: state.views.containsKey(id));
   }
 
+  Future<m.DeviceBinding> bindDevice(String sn) async {
+    final epoch = _epoch;
+    final binding = await ref.read(apiProvider).bindDevice(sn);
+    if (epoch != _epoch) return binding;
+    await loadDevices(showBusy: false);
+    if (epoch != _epoch) return binding;
+    await selectDevice(binding.deviceId);
+    return binding;
+  }
+
+  Future<void> unbindDevice(String deviceId) async {
+    final epoch = _epoch;
+    await ref.read(apiProvider).unbindDevice(deviceId);
+    if (epoch != _epoch) return;
+    if (state.selectedId == deviceId) {
+      state = state.copyWith(selectedId: null);
+    }
+    await loadDevices(showBusy: false);
+  }
+
   Future<void> loadDetail(String id, {bool silent = false}) async {
     final epoch = _epoch;
     final request = (_detailRequest[id] ?? 0) + 1;

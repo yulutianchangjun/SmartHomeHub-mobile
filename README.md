@@ -1,6 +1,6 @@
-# 栖境 · Smart Env Hub 移动端（Flutter）
+# SmartHomeHub 智能家居 移动端（Flutter）
 
-智能环境感知与设备联动系统的 Android 客户端，使用 Flutter 3.47.6 / Dart 3.13.5、
+SmartHomeHub 智能家居系统的 Android 客户端，使用 Flutter 3.47.6 / Dart 3.13.5、
 Flutter Riverpod 与 Material 3。客户端只访问后端 REST 与 STOMP over WebSocket，
 **不连接 MQTT Broker、不直接操作 GPIO**。
 
